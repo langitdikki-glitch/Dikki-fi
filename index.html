@@ -474,6 +474,10 @@ await fetch(API_URL);
 const result =
 await response.json();
 
+console.log(result);
+alert(JSON.stringify(result));
+
+
 const transaksi =
 result.data || [];
 
