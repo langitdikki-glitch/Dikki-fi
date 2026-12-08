@@ -456,5 +456,116 @@ MDS • Dikki Finance v1.0
 
 </div>
 
+<script>
+
+const transaksi =
+JSON.parse(
+localStorage.getItem("dikki_transaksi")
+) || [];
+
+let totalPemasukan = 0;
+let totalPengeluaran = 0;
+
+transaksi.forEach(item => {
+
+if(item.jenis === "Pemasukan"){
+
+totalPemasukan += item.nominal;
+
+}else{
+
+totalPengeluaran += item.nominal;
+
+}
+
+});
+
+const saldo =
+totalPemasukan - totalPengeluaran;
+
+document.getElementById(
+"totalSaldo"
+).innerText =
+"Rp " +
+saldo.toLocaleString("id-ID");
+
+document.getElementById(
+"totalPemasukan"
+).innerText =
+"Rp " +
+totalPemasukan.toLocaleString("id-ID");
+
+document.getElementById(
+"totalPengeluaran"
+).innerText =
+"Rp " +
+totalPengeluaran.toLocaleString("id-ID");
+
+document.getElementById(
+"jumlahTransaksi"
+).innerText =
+transaksi.length;
+
+const aktivitas =
+document.getElementById(
+"aktivitasTerbaru"
+);
+
+if(transaksi.length > 0){
+
+const terakhir =
+transaksi[0];
+
+aktivitas.innerHTML = `
+
+<div class="transaction">
+
+<div class="transaction-header">
+
+<strong>
+${terakhir.kategori}
+</strong>
+
+<span style="
+color:
+${terakhir.jenis === "Pemasukan"
+? "#4ade80"
+: "#f87171"};
+font-weight:700;
+">
+
+${terakhir.jenis === "Pemasukan"
+? "+"
+: "-"}
+
+Rp ${terakhir.nominal
+.toLocaleString("id-ID")}
+
+</span>
+
+</div>
+
+<div style="
+margin-top:8px;
+opacity:.75;
+font-size:14px;
+">
+
+${terakhir.tanggal}
+
+<br>
+
+${terakhir.keterangan || "-"}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+</script>
+
 </body>
 </html>
