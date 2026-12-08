@@ -8,93 +8,328 @@
 
 <style>
 
+:root{
+--glass:rgba(255,255,255,.12);
+--border:rgba(255,255,255,.20);
+}
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
 }
 
 body{
-background:#0f172a;
-color:white;
+
+min-height:100vh;
 padding:20px;
+color:white;
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top right,#60a5fa 0%,transparent 30%),
+radial-gradient(circle at bottom left,#22d3ee 0%,transparent 30%),
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+}
+
+.glow1{
+position:fixed;
+top:-120px;
+right:-120px;
+width:350px;
+height:350px;
+background:#3b82f680;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.glow2{
+position:fixed;
+left:-120px;
+bottom:-120px;
+width:350px;
+height:350px;
+background:#06b6d480;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
 }
 
 .container{
-max-width:800px;
+max-width:900px;
 margin:auto;
+}
+
+.logo{
+
+width:90px;
+height:90px;
+
+margin:auto;
+margin-bottom:20px;
+
+border-radius:28px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:28px;
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.25),
+rgba(255,255,255,.08)
+);
+
+backdrop-filter:blur(40px);
+
+border:1px solid rgba(255,255,255,.25);
+
 }
 
 .header{
 text-align:center;
-margin-bottom:20px;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:34px;
+margin-bottom:6px;
+}
+
+.subtitle{
+color:rgba(255,255,255,.70);
 }
 
 .card{
-background:#1e293b;
-padding:20px;
-border-radius:16px;
+
+position:relative;
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.18),
+rgba(255,255,255,.05)
+);
+
+backdrop-filter:
+blur(40px)
+saturate(180%);
+
+-webkit-backdrop-filter:
+blur(40px)
+saturate(180%);
+
+border:1px solid var(--border);
+
+border-radius:30px;
+
+padding:22px;
+
 margin-bottom:20px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.25),
+
+inset 0 1px 1px rgba(255,255,255,.40);
+
 }
 
-h1,h2{
-margin-bottom:15px;
+.card::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:45%;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.28),
+transparent
+);
+
+pointer-events:none;
+
+}
+
+h2{
+margin-bottom:18px;
 }
 
 label{
 display:block;
-margin-bottom:5px;
-margin-top:10px;
-color:#cbd5e1;
+margin-top:14px;
+margin-bottom:6px;
+color:rgba(255,255,255,.85);
+font-size:14px;
 }
 
 input,
 select{
+
 width:100%;
-padding:12px;
-border:none;
-border-radius:10px;
-margin-bottom:10px;
+
+padding:14px 16px;
+
+border-radius:18px;
+
+background:
+rgba(255,255,255,.15);
+
+backdrop-filter:blur(25px);
+
+border:
+1px solid rgba(255,255,255,.20);
+
+color:white;
+
+outline:none;
+
+font-size:15px;
+
+}
+
+option{
+color:black;
+}
+
+input::placeholder{
+color:rgba(255,255,255,.55);
 }
 
 button{
+
 width:100%;
-padding:14px;
+
+margin-top:18px;
+
+padding:16px;
+
 border:none;
-border-radius:10px;
-background:#38bdf8;
+
+border-radius:20px;
+
 font-size:16px;
-font-weight:bold;
+font-weight:700;
+
 cursor:pointer;
+
+color:white;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.35),
+rgba(255,255,255,.15)
+);
+
+backdrop-filter:blur(25px);
+
+border:
+1px solid rgba(255,255,255,.25);
+
+box-shadow:
+0 10px 25px rgba(59,130,246,.25);
+
 }
 
-button:hover{
-background:#0ea5e9;
+button:active{
+transform:scale(.98);
 }
 
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:10px;
+.history{
+display:flex;
+flex-direction:column;
+gap:12px;
 }
 
-th{
-background:#334155;
-padding:10px;
+.transaction{
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.12);
+
+border-radius:22px;
+
+padding:15px;
+
+backdrop-filter:blur(20px);
+
 }
 
-td{
-padding:10px;
-border-bottom:1px solid #334155;
+.transaction-header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:8px;
+
+}
+
+.amount-income{
+color:#4ade80;
+font-weight:700;
+}
+
+.amount-expense{
+color:#f87171;
+font-weight:700;
+}
+
+.transaction-detail{
+font-size:13px;
+color:rgba(255,255,255,.70);
+}
+
+.empty{
+text-align:center;
+padding:25px;
+color:rgba(255,255,255,.55);
 }
 
 .back{
+
 display:block;
-margin-top:20px;
+
 text-align:center;
-color:#38bdf8;
+
+padding:15px;
+
 text-decoration:none;
+
+color:white;
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:20px;
+
+backdrop-filter:blur(25px);
+
 }
 
 </style>
@@ -102,11 +337,23 @@ text-decoration:none;
 
 <body>
 
+<div class="glow1"></div>
+<div class="glow2"></div>
+
 <div class="container">
 
 <div class="header">
+
+<div class="logo">
+MDS
+</div>
+
 <h1>💰 Transaksi</h1>
-<p>Dikki Finance</p>
+
+<p class="subtitle">
+Catat seluruh aktivitas keuanganmu
+</p>
+
 </div>
 
 <div class="card">
@@ -123,53 +370,146 @@ text-decoration:none;
 </select>
 
 <label>Kategori</label>
+
 <select id="kategori">
-<option>Kuliah</option>
-<option>Makan & Minum</option>
+
+<option>Gaji</option>
+<option>Bonus</option>
+<option>Freelance</option>
+<option>Bisnis</option>
+
+<option>Makanan & Minuman</option>
 <option>Transportasi</option>
+<option>Kuliah</option>
+<option>Tempat Tinggal</option>
+<option>Tagihan & Utilitas</option>
+<option>Komunikasi</option>
 <option>Kesehatan</option>
 <option>Belanja</option>
-<option>Tagihan</option>
-<option>Gaji</option>
-<option>Investasi</option>
 <option>Hiburan</option>
+<option>Investasi</option>
+<option>Tabungan</option>
+<option>Donasi</option>
+
 <option>Lainnya</option>
+
 </select>
 
 <label>Subkategori</label>
+
 <input
 type="text"
 id="subkategori"
-placeholder="Contoh: UKT Semester, Modul, Skripsi">
+placeholder="Contoh: UKT Semester">
 
-<label>Metode Pembayaran</label>
+<label>Akun Keuangan</label>
+
 <select id="metode">
-<option>Tunai</option>
-<option>BCA</option>
-<option>BRI</option>
-<option>BNI</option>
-<option>Mandiri</option>
-<option>DANA</option>
-<option>OVO</option>
-<option>GoPay</option>
-<option>ShopeePay</option>
-<option>QRIS</option>
+
+<optgroup label="🏦 Bank">
+
+<option value="BANK_CIMB">
+OCTO CIMB Niaga
+</option>
+
+<option value="BANK_BCA">
+BCA
+</option>
+
+<option value="BANK_BRI">
+BRI
+</option>
+
+<option value="BANK_BNI">
+BNI
+</option>
+
+<option value="BANK_MANDIRI">
+Mandiri
+</option>
+
+<option value="BANK_BSI">
+BSI
+</option>
+
+<option value="BANK_JAGO">
+Bank Jago
+</option>
+
+<option value="BANK_SEABANK">
+SeaBank
+</option>
+
+<option value="BANK_OTHER">
+Bank Lainnya
+</option>
+
+</optgroup>
+
+<optgroup label="💵 Tunai">
+
+<option value="CASH">
+Cash / Dompet
+</option>
+
+</optgroup>
+
+<optgroup label="📱 E-Wallet">
+
+<option value="EWALLET_DANA">
+DANA
+</option>
+
+<option value="EWALLET_OVO">
+OVO
+</option>
+
+<option value="EWALLET_GOPAY">
+GoPay
+</option>
+
+<option value="EWALLET_SHOPEEPAY">
+ShopeePay
+</option>
+
+<option value="EWALLET_LINKAJA">
+LinkAja
+</option>
+
+<option value="EWALLET_OTHER">
+E-Wallet Lainnya
+</option>
+
+</optgroup>
+
+<optgroup label="💰 Tabungan">
+
+<option value="SAVING">
+Tabungan / Deposito
+</option>
+
+</optgroup>
+
 </select>
 
 <label>Nominal</label>
+
 <input
 type="number"
 id="nominal"
 placeholder="Masukkan nominal">
 
 <label>Keterangan</label>
+
 <input
 type="text"
 id="keterangan"
-placeholder="Keterangan transaksi">
+placeholder="Catatan transaksi">
 
 <button onclick="simpanTransaksi()">
+
 💾 Simpan Transaksi
+
 </button>
 
 </div>
@@ -178,61 +518,130 @@ placeholder="Keterangan transaksi">
 
 <h2>Riwayat Transaksi</h2>
 
-<table>
+<div id="history" class="history">
 
-<thead>
-<tr>
-<th>Tanggal</th>
-<th>Jenis</th>
-<th>Kategori</th>
-<th>Nominal</th>
-</tr>
-</thead>
+<div class="empty">
+Belum ada transaksi
+</div>
 
-<tbody id="tabel">
-</tbody>
-
-</table>
+</div>
 
 </div>
 
 <a href="index.html" class="back">
+
 ⬅ Kembali ke Dashboard
+
 </a>
 
 </div>
 
 <script>
 
+const historyContainer =
+document.getElementById("history");
+
 function simpanTransaksi(){
 
-let tanggal =
+const tanggal =
 document.getElementById("tanggal").value;
 
-let jenis =
+const jenis =
 document.getElementById("jenis").value;
 
-let kategori =
+const kategori =
 document.getElementById("kategori").value;
 
-let subkategori =
-document.getElementById("subkategori").value;
-
-let metode =
-document.getElementById("metode").value;
-
-let nominal =
+const nominal =
 document.getElementById("nominal").value;
 
-let keterangan =
+const akun =
+document.getElementById("metode");
+
+const namaAkun =
+akun.options[
+akun.selectedIndex
+].text;
+
+const keterangan =
 document.getElementById("keterangan").value;
 
 if(
-tanggal=="" ||
-nominal==""
+tanggal === "" ||
+nominal === ""
 ){
-alert("Tanggal dan nominal wajib diisi");
+
+alert(
+"Tanggal dan nominal wajib diisi"
+);
+
 return;
+
 }
 
-document.getElementById("tabel").innerHTML += `
+if(
+historyContainer.querySelector(".empty")
+){
+historyContainer.innerHTML="";
+}
+
+const item =
+document.createElement("div");
+
+item.className =
+"transaction";
+
+item.innerHTML = `
+
+<div class="transaction-header">
+
+<strong>
+${kategori}
+</strong>
+
+<span class="${
+jenis === "Pemasukan"
+?
+"amount-income"
+:
+"amount-expense"
+}">
+${jenis === "Pemasukan" ? "+" : "-"}
+Rp ${Number(nominal)
+.toLocaleString("id-ID")}
+</span>
+
+</div>
+
+<div class="transaction-detail">
+
+${jenis} • ${namaAkun}
+
+<br>
+
+${tanggal}
+
+<br>
+
+${keterangan || "-"}
+
+</div>
+
+`;
+
+historyContainer.prepend(item);
+
+document.getElementById("nominal").value="";
+document.getElementById("keterangan").value="";
+document.getElementById("subkategori").value="";
+
+alert(
+"Transaksi berhasil ditambahkan"
+);
+
+}
+
+</script>
+
+</body>
+</html>
