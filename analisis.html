@@ -1,1 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dikki Finance - Analisis</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+}
+
+body{
+
+min-height:100vh;
+padding:20px;
+color:white;
+
+background:
+radial-gradient(circle at top right,#60a5fa 0%,transparent 30%),
+radial-gradient(circle at bottom left,#22d3ee 0%,transparent 30%),
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+overflow-x:hidden;
+}
+
+/* Glow */
+
+.glow1{
+position:fixed;
+top:-100px;
+right:-100px;
+width:320px;
+height:320px;
+background:#3b82f680;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.glow2{
+position:fixed;
+left:-120px;
+bottom:-120px;
+width:320px;
+height:320px;
+background:#06b6d480;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo{
+
+width:90px;
+height:90px;
+
+margin:auto auto 18px;
+
+border-radius:30px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:28px;
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.25),
+rgba(255,255,255,.08)
+);
+
+backdrop-filter:blur(40px);
+
+border:
+1px solid rgba(255,255,255,.25);
+
+}
+
+.header h1{
+font-size:34px;
+margin-bottom:5px;
+}
+
+.header p{
+color:rgba(255,255,255,.7);
+}
+
+/* Card */
+
+.card{
+
+position:relative;
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.18),
+rgba(255,255,255,.05)
+);
+
+backdrop-filter:
+blur(40px)
+saturate(180%);
+
+border:
+1px solid rgba(255,255,255,.20);
+
+border-radius:30px;
+
+padding:22px;
+
+margin-bottom:20px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.25);
+
+}
+
+.card::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:45%;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.25),
+transparent
+);
+
+pointer-events:none;
+
+}
+
+/* Statistik */
+
+.stats{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+
+}
+
+.stat{
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:22px;
+
+padding:18px;
+
+backdrop-filter:blur(20px);
+
+}
+
+.stat-title{
+font-size:13px;
+opacity:.75;
+margin-bottom:8px;
+}
+
+.stat-value{
+font-size:21px;
+font-weight:700;
+}
+
+/* Grafik Dummy */
+
+.chart-container{
+margin-top:10px;
+}
+
+.bar{
+
+height:22px;
+
+border-radius:20px;
+
+margin-bottom:14px;
+
+background:
+rgba(255,255,255,.12);
+
+overflow:hidden;
+}
+
+.fill{
+
+height:100%;
+
+border-radius:20px;
+
+background:
+linear-gradient(
+90deg,
+#38bdf8,
+#22d3ee
+);
+
+}
+
+.category{
+
+display:flex;
+justify-content:space-between;
+margin-bottom:6px;
+
+font-size:14px;
+}
+
+/* Ringkasan */
+
+.summary{
+
+display:flex;
+flex-direction:column;
+gap:12px;
+
+}
+
+.item{
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.10);
+
+padding:15px;
+
+border-radius:18px;
+
+}
+
+/* Back */
+
+.back{
+
+display:block;
+
+text-align:center;
+
+padding:15px;
+
+text-decoration:none;
+
+color:white;
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:20px;
+
+backdrop-filter:blur(20px);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="container">
+
+<div class="header">
+
+<div class="logo">
+MDS
+</div>
+
+<h1>📊 Analisis</h1>
+
+<p>
+Statistik & Insight Keuangan
+</p>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:15px;">
+Ringkasan Bulan Ini
+</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-title">
+📈 Total Pemasukan
+</div>
+<div class="stat-value">
+Rp 0
+</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+📉 Total Pengeluaran
+</div>
+<div class="stat-value">
+Rp 0
+</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+💾 Tabungan
+</div>
+<div class="stat-value">
+Rp 0
+</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">
+🎯 Budget
+</div>
+<div class="stat-value">
+0%
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:15px;">
+Kategori Pengeluaran
+</h2>
+
+<div class="chart-container">
+
+<div class="category">
+<span>🍔 Makanan</span>
+<span>40%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:40%;"></div>
+</div>
+
+<div class="category">
+<span>🚗 Transportasi</span>
+<span>25%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:25%;"></div>
+</div>
+
+<div class="category">
+<span>🎮 Hiburan</span>
+<span>15%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:15%;"></div>
+</div>
+
+<div class="category">
+<span>🛒 Belanja</span>
+<span>20%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:20%;"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:15px;">
+Insight Keuangan
+</h2>
+
+<div class="summary">
+
+<div class="item">
+✅ Pengeluaran terbesar bulan ini masih pada kategori Makanan & Minuman.
+</div>
+
+<div class="item">
+✅ Belum ada data transaksi yang cukup untuk analisis lanjutan.
+</div>
+
+<div class="item">
+✅ Hubungkan data transaksi agar analisis berjalan otomatis.
+</div>
+
+</div>
+
+</div>
+
+<a href="index.html" class="back">
+
+⬅ Kembali ke Dashboard
+
+</a>
+
+</div>
+
+</body>
+</html>
 
