@@ -4,140 +4,235 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Transaksi</title>
+<title>Dikki Finance - Transaksi</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
 background:#0f172a;
 color:white;
-font-family:Arial,sans-serif;
 padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+}
+
+.header{
+text-align:center;
+margin-bottom:20px;
 }
 
 .card{
 background:#1e293b;
-padding:15px;
-border-radius:15px;
+padding:20px;
+border-radius:16px;
+margin-bottom:20px;
+}
+
+h1,h2{
 margin-bottom:15px;
 }
 
-input,select{
+label{
+display:block;
+margin-bottom:5px;
+margin-top:10px;
+color:#cbd5e1;
+}
+
+input,
+select{
 width:100%;
-padding:10px;
-margin:10px 0;
-border-radius:8px;
+padding:12px;
 border:none;
+border-radius:10px;
+margin-bottom:10px;
 }
 
 button{
 width:100%;
-padding:12px;
-background:#38bdf8;
+padding:14px;
 border:none;
-border-radius:8px;
+border-radius:10px;
+background:#38bdf8;
+font-size:16px;
 font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#0ea5e9;
 }
 
 table{
 width:100%;
-margin-top:15px;
+border-collapse:collapse;
+margin-top:10px;
 }
 
-th,td{
-padding:8px;
-text-align:left;
+th{
+background:#334155;
+padding:10px;
 }
 
-a{
+td{
+padding:10px;
+border-bottom:1px solid #334155;
+}
+
+.back{
+display:block;
+margin-top:20px;
+text-align:center;
 color:#38bdf8;
 text-decoration:none;
 }
-</style>
 
+</style>
 </head>
+
 <body>
 
+<div class="container">
+
+<div class="header">
 <h1>💰 Transaksi</h1>
+<p>Dikki Finance</p>
+</div>
 
 <div class="card">
 
+<h2>Tambah Transaksi</h2>
+
+<label>Tanggal</label>
+<input type="date" id="tanggal">
+
+<label>Jenis Transaksi</label>
 <select id="jenis">
 <option>Pemasukan</option>
 <option>Pengeluaran</option>
 </select>
 
+<label>Kategori</label>
+<select id="kategori">
+<option>Kuliah</option>
+<option>Makan & Minum</option>
+<option>Transportasi</option>
+<option>Kesehatan</option>
+<option>Belanja</option>
+<option>Tagihan</option>
+<option>Gaji</option>
+<option>Investasi</option>
+<option>Hiburan</option>
+<option>Lainnya</option>
+</select>
+
+<label>Subkategori</label>
+<input
+type="text"
+id="subkategori"
+placeholder="Contoh: UKT Semester, Modul, Skripsi">
+
+<label>Metode Pembayaran</label>
+<select id="metode">
+<option>Tunai</option>
+<option>BCA</option>
+<option>BRI</option>
+<option>BNI</option>
+<option>Mandiri</option>
+<option>DANA</option>
+<option>OVO</option>
+<option>GoPay</option>
+<option>ShopeePay</option>
+<option>QRIS</option>
+</select>
+
+<label>Nominal</label>
 <input
 type="number"
 id="nominal"
-placeholder="Nominal">
+placeholder="Masukkan nominal">
 
+<label>Keterangan</label>
 <input
 type="text"
 id="keterangan"
-placeholder="Keterangan">
+placeholder="Keterangan transaksi">
 
-<button onclick="tambah()">
-Simpan
+<button onclick="simpanTransaksi()">
+💾 Simpan Transaksi
 </button>
 
 </div>
 
 <div class="card">
 
-<h3>Riwayat</h3>
+<h2>Riwayat Transaksi</h2>
 
 <table>
+
 <thead>
 <tr>
+<th>Tanggal</th>
 <th>Jenis</th>
+<th>Kategori</th>
 <th>Nominal</th>
-<th>Keterangan</th>
 </tr>
 </thead>
 
-<tbody id="data">
+<tbody id="tabel">
 </tbody>
 
 </table>
 
 </div>
 
-<p>
-<a href="index.html">
+<a href="index.html" class="back">
 ⬅ Kembali ke Dashboard
 </a>
-</p>
+
+</div>
 
 <script>
 
-function tambah(){
+function simpanTransaksi(){
+
+let tanggal =
+document.getElementById("tanggal").value;
 
 let jenis =
-document.getElementById('jenis').value;
+document.getElementById("jenis").value;
+
+let kategori =
+document.getElementById("kategori").value;
+
+let subkategori =
+document.getElementById("subkategori").value;
+
+let metode =
+document.getElementById("metode").value;
 
 let nominal =
-document.getElementById('nominal').value;
+document.getElementById("nominal").value;
 
-let ket =
-document.getElementById('keterangan').value;
+let keterangan =
+document.getElementById("keterangan").value;
 
-if(nominal==''){
-alert('Masukkan nominal');
+if(
+tanggal=="" ||
+nominal==""
+){
+alert("Tanggal dan nominal wajib diisi");
 return;
 }
 
-document.getElementById('data').innerHTML +=
-'<tr><td>'+jenis+
-'</td><td>Rp '+nominal+
-'</td><td>'+ket+
-'</td></tr>';
-
-document.getElementById('nominal').value='';
-document.getElementById('keterangan').value='';
-
-}
-
-</script>
-
-</body>
-</html>
+document.getElementById("tabel").innerHTML += `
