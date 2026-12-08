@@ -1,1 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dikki Finance - Anggaran</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+}
+
+body{
+min-height:100vh;
+padding:20px;
+color:white;
+
+background:
+radial-gradient(circle at top right,#60a5fa 0%,transparent 30%),
+radial-gradient(circle at bottom left,#22d3ee 0%,transparent 30%),
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+overflow-x:hidden;
+}
+
+.glow1{
+position:fixed;
+top:-100px;
+right:-100px;
+width:320px;
+height:320px;
+background:#3b82f680;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.glow2{
+position:fixed;
+left:-100px;
+bottom:-100px;
+width:320px;
+height:320px;
+background:#06b6d480;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo{
+width:90px;
+height:90px;
+margin:auto auto 18px;
+
+border-radius:30px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:28px;
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.25),
+rgba(255,255,255,.08)
+);
+
+backdrop-filter:blur(40px);
+
+border:
+1px solid rgba(255,255,255,.25);
+}
+
+.header h1{
+font-size:34px;
+margin-bottom:5px;
+}
+
+.header p{
+color:rgba(255,255,255,.7);
+}
+
+.card{
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.18),
+rgba(255,255,255,.05)
+);
+
+backdrop-filter:
+blur(40px)
+saturate(180%);
+
+border:
+1px solid rgba(255,255,255,.20);
+
+border-radius:30px;
+
+padding:22px;
+
+margin-bottom:20px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.25);
+
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.progress-box{
+margin-bottom:20px;
+}
+
+.label{
+
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+
+font-size:14px;
+}
+
+.progress{
+
+height:18px;
+
+background:
+rgba(255,255,255,.1);
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+#22d3ee,
+#38bdf8
+);
+
+border-radius:30px;
+
+}
+
+.summary{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.item{
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+padding:16px;
+
+border-radius:20px;
+
+backdrop-filter:blur(20px);
+
+}
+
+.back{
+
+display:block;
+
+text-align:center;
+
+text-decoration:none;
+
+color:white;
+
+padding:16px;
+
+border-radius:22px;
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="container">
+
+<div class="header">
+
+<div class="logo">
+MDS
+</div>
+
+<h1>🎯 Anggaran</h1>
+
+<p>
+Target dan Perencanaan Keuangan
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Target Tabungan</h2>
+
+<div class="progress-box">
+
+<div class="label">
+<span>Rp 2.000.000</span>
+<span>25%</span>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:25%;"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Dana Darurat</h2>
+
+<div class="progress-box">
+
+<div class="label">
+<span>Rp 5.000.000</span>
+<span>40%</span>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:40%;"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Budget Bulanan</h2>
+
+<div class="progress-box">
+
+<div class="label">
+<span>Rp 1.500.000 / Rp 3.000.000</span>
+<span>50%</span>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:50%;"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Ringkasan Anggaran</h2>
+
+<div class="summary">
+
+<div class="item">
+💰 Target tabungan tahunan masih dalam jalur yang baik.
+</div>
+
+<div class="item">
+📈 Dana darurat telah mencapai 40% dari target.
+</div>
+
+<div class="item">
+⚠️ Budget bulanan telah terpakai 50%.
+</div>
+
+</div>
+
+</div>
+
+<a href="index.html" class="back">
+⬅ Kembali ke Dashboard
+</a>
+
+</div>
+
+</body>
+</html>
 
