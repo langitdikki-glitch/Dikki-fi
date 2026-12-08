@@ -459,36 +459,46 @@ MDS • Dikki Finance v1.0
 
 <script>
 
+const API_URL =
+"https://script.google.com/macros/s/AKfycbyqURsJxBBlw24Q80DxtW2gZEPSAP6HJD0vM0H8kg3796WWnJKUwsM00X6Jsu9ookeZkA/exec";
+
+loadDashboard();
+
+async function loadDashboard(){
+
+try{
+
+const response =
+await fetch(API_URL);
+
+const result =
+await response.json();
+
 const transaksi =
-JSON.parse(
-localStorage.getItem("dikki_transaksi")
-) || [];
+result.data || [];
 
-console.log(
-"Data transaksi:",
-transaksi
-);
+let pemasukan = 0;
+let pengeluaran = 0;
+let tabungan = 0;
 
+transaksi.forEach(item=>{
 
-let totalPemasukan = 0;
-let totalPengeluaran = 0;
+if(item.jenis==="Pemasukan"){
+pemasukan += Number(item.nominal);
+}
 
-transaksi.forEach(item => {
+if(item.jenis==="Pengeluaran"){
+pengeluaran += Number(item.nominal);
+}
 
-if(item.jenis === "Pemasukan"){
-
-totalPemasukan += item.nominal;
-
-}else{
-
-totalPengeluaran += item.nominal;
-
+if(item.jenis==="Tabungan"){
+tabungan += Number(item.nominal);
 }
 
 });
 
 const saldo =
-totalPemasukan - totalPengeluaran;
+pemasukan - pengeluaran - tabungan;
 
 document.getElementById(
 "totalSaldo"
@@ -500,84 +510,59 @@ document.getElementById(
 "totalPemasukan"
 ).innerText =
 "Rp " +
-totalPemasukan.toLocaleString("id-ID");
+pemasukan.toLocaleString("id-ID");
 
 document.getElementById(
 "totalPengeluaran"
 ).innerText =
 "Rp " +
-totalPengeluaran.toLocaleString("id-ID");
+pengeluaran.toLocaleString("id-ID");
 
 document.getElementById(
 "jumlahTransaksi"
 ).innerText =
 transaksi.length;
 
-const aktivitas =
+if(transaksi.length>0){
+
+const terakhir = transaksi[0];
+
 document.getElementById(
 "aktivitasTerbaru"
-);
+).innerHTML = `
 
-if(transaksi.length > 0){
-
-const terakhir =
-transaksi[0];
-
-aktivitas.innerHTML = `
-
-<div class="transaction">
-
-<div class="transaction-header">
-
-<strong>
-${terakhir.kategori}
-</strong>
-
-<span style="
-color:
-${terakhir.jenis === "Pemasukan"
-? "#4ade80"
-: "#f87171"};
-font-weight:700;
-">
-
-${terakhir.jenis === "Pemasukan"
-? "+"
-: "-"}
-
-Rp ${terakhir.nominal
-.toLocaleString("id-ID")}
-
-</span>
-
-</div>
-
-<div style="
-margin-top:8px;
-opacity:.75;
-font-size:14px;
-">
-
-${terakhir.tanggal}
-
+<strong>${terakhir.kategori}</strong>
 <br>
-
-${terakhir.keterangan || "-"}
-
-</div>
-
-</div>
+${terakhir.tanggal}
+<br>
+Rp ${Number(
+terakhir.nominal
+).toLocaleString("id-ID")}
 
 `;
+
+}
 
 document.getElementById(
 "saldoInfo"
 ).innerText =
 `${transaksi.length} transaksi tercatat`;
 
+}catch(error){
+
+console.error(error);
+
+document.getElementById(
+"saldoInfo"
+).innerText =
+"Gagal memuat data";
+
+}
+
 }
 
 </script>
+
 
 </body>
 </html>
