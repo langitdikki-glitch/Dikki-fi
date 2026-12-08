@@ -7,18 +7,65 @@
 <title>Dikki Finance</title>
 
 <style>
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
 }
 
 body{
-background:#0f172a;
-color:white;
+
+min-height:100vh;
 padding:20px;
+color:white;
+
+background:
+radial-gradient(circle at top right,#60a5fa 0%,transparent 30%),
+radial-gradient(circle at bottom left,#22d3ee 0%,transparent 30%),
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e3a8a
+);
+
+overflow-x:hidden;
 }
+
+/* Glow */
+
+.glow1{
+position:fixed;
+top:-120px;
+right:-120px;
+width:350px;
+height:350px;
+background:#3b82f680;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.glow2{
+position:fixed;
+left:-120px;
+bottom:-120px;
+width:350px;
+height:350px;
+background:#06b6d480;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+/* Header */
 
 .header{
 text-align:center;
@@ -26,150 +73,384 @@ margin-bottom:25px;
 }
 
 .logo{
+
 width:90px;
 height:90px;
-border-radius:50%;
-background:#38bdf8;
+
+margin:auto auto 18px;
+
+border-radius:30px;
+
 display:flex;
 align-items:center;
 justify-content:center;
+
 font-size:28px;
-font-weight:bold;
-margin:auto;
-color:#0f172a;
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.25),
+rgba(255,255,255,.08)
+);
+
+backdrop-filter:blur(40px);
+
+border:1px solid rgba(255,255,255,.25);
+
 }
 
-.subtitle{
-color:#94a3b8;
-margin-top:8px;
+.header h1{
+font-size:34px;
+margin-bottom:5px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-top:20px;
+.header p{
+color:rgba(255,255,255,.7);
 }
+
+/* Glass Card */
 
 .card{
-background:#1e293b;
-padding:16px;
-border-radius:15px;
+
+position:relative;
+overflow:hidden;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.18),
+rgba(255,255,255,.05)
+);
+
+backdrop-filter:
+blur(40px)
+saturate(180%);
+
+-webkit-backdrop-filter:
+blur(40px)
+saturate(180%);
+
+border:
+1px solid rgba(255,255,255,.20);
+
+border-radius:30px;
+
+padding:22px;
+
+margin-bottom:18px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.25),
+
+inset 0 1px 1px rgba(255,255,255,.40);
+
 }
 
-.card h3{
-font-size:14px;
-color:#cbd5e1;
+.card::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:45%;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.28),
+transparent
+);
+
+pointer-events:none;
+
+}
+
+/* Saldo Card */
+
+.balance{
+text-align:center;
+}
+
+.balance h2{
+font-size:16px;
+font-weight:500;
+opacity:.8;
 margin-bottom:8px;
 }
 
-.value{
-font-size:20px;
-font-weight:bold;
+.balance .amount{
+font-size:34px;
+font-weight:700;
+}
+
+.balance .sub{
+margin-top:8px;
+color:rgba(255,255,255,.65);
+font-size:14px;
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:20px;
+}
+
+.stat-card{
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+backdrop-filter:
+blur(20px);
+
+padding:18px;
+
+border-radius:24px;
+}
+
+.stat-title{
+font-size:13px;
+opacity:.75;
+margin-bottom:8px;
+}
+
+.stat-value{
+font-size:22px;
+font-weight:700;
+}
+
+/* Menu */
+
+.menu-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
 }
 
 .menu{
-margin-top:25px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
 
-.menu-item{
-background:#1e293b;
-padding:18px;
+text-decoration:none;
+color:white;
+
+padding:20px;
+
+border-radius:24px;
+
+background:
+rgba(255,255,255,.10);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+backdrop-filter:
+blur(25px);
+
 text-align:center;
-border-radius:15px;
+
+transition:.2s;
 }
 
-.menu-item h4{
-margin-top:10px;
+.menu:active{
+transform:scale(.97);
 }
+
+.menu-icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.menu-title{
+font-size:15px;
+font-weight:600;
+}
+
+/* Footer */
 
 .footer{
-margin-top:30px;
-background:#1e293b;
-padding:15px;
-border-radius:15px;
 text-align:center;
-color:#94a3b8;
+margin-top:25px;
+opacity:.6;
+font-size:13px;
 }
+
 </style>
 </head>
 
 <body>
 
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="container">
+
 <div class="header">
-<div class="logo">MDS</div>
+
+<div class="logo">
+MDS
+</div>
+
 <h1>Dikki Finance</h1>
-<p class="subtitle">
-Dashboard Keuangan Pribadi
+
+<p>
+Personal Finance System
 </p>
+
 </div>
 
-<div class="grid">
+<!-- SALDO -->
+
+<div class="card balance">
+
+<h2>Total Saldo</h2>
+
+<div class="amount">
+Rp 0
+</div>
+
+<div class="sub">
+Belum terhubung data transaksi
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat-card">
+<div class="stat-title">
+📈 Pemasukan
+</div>
+
+<div class="stat-value">
+Rp 0
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-title">
+📉 Pengeluaran
+</div>
+
+<div class="stat-value">
+Rp 0
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-title">
+💳 Akun
+</div>
+
+<div class="stat-value">
+12
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-title">
+🧾 Transaksi
+</div>
+
+<div class="stat-value">
+0
+</div>
+</div>
+
+</div>
+
+<!-- MENU -->
 
 <div class="card">
-<h3>Total Saldo</h3>
-<div class="value">
-Rp82.690.000
+
+<h2 style="margin-bottom:18px;">
+Menu Utama
+</h2>
+
+<div class="menu-grid">
+
+<a href="transaksi.html" class="menu">
+
+<div class="menu-icon">
+💰
 </div>
+
+<div class="menu-title">
+Transaksi
+</div>
+
+</a>
+
+<a href="analisis.html" class="menu">
+
+<div class="menu-icon">
+📊
+</div>
+
+<div class="menu-title">
+Analisis
+</div>
+
+</a>
+
+<a href="anggaran.html" class="menu">
+
+<div class="menu-icon">
+🎯
+</div>
+
+<div class="menu-title">
+Anggaran
+</div>
+
+</a>
+
+<a href="#" class="menu">
+
+<div class="menu-icon">
+🏦
+</div>
+
+<div class="menu-title">
+Akun
+</div>
+
+</a>
+
+</div>
+
 </div>
 
 <div class="card">
-<h3>Pemasukan</h3>
-<div class="value">
-Rp85.000.000
-</div>
-</div>
 
-<div class="card">
-<h3>Pengeluaran</h3>
-<div class="value">
-Rp2.310.000
-</div>
-</div>
+<h2 style="margin-bottom:15px;">
+Aktivitas Terbaru
+</h2>
 
-<div class="card">
-<h3>Target Tabungan</h3>
-<div class="value">
-80%
-</div>
-</div>
+<p style="opacity:.7;">
+Belum ada transaksi yang tercatat.
+</p>
 
 </div>
-
-<div class="menu">
-
-<a href="index.html" style="text-decoration:none;color:white;">
-<div class="menu-item">
-<h4>📊 Dashboard</h4>
-</div>
-</a>
-
-<a href="transaksi.html" style="text-decoration:none;color:white;">
-<div class="menu-item">
-<h4>💰 Transaksi</h4>
-</div>
-</a>
-
-<a href="analisis.html" style="text-decoration:none;color:white;">
-<div class="menu-item">
-<h4>📈 Analisis</h4>
-</div>
-</a>
-
-<a href="anggaran.html" style="text-decoration:none;color:white;">
-<div class="menu-item">
-<h4>🎯 Anggaran</h4>
-</div>
-</a>
-
-</div>
-
 
 <div class="footer">
-Mohammad Dikki Sanjaya • Dikki Finance 2026
+
+MDS • Dikki Finance v1.0
+
+</div>
+
 </div>
 
 </body>
