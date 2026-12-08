@@ -541,6 +541,13 @@ Belum ada transaksi
 const historyContainer =
 document.getElementById("history");
 
+let transaksi =
+JSON.parse(
+localStorage.getItem("dikki_transaksi")
+) || [];
+
+renderTransaksi();
+
 function simpanTransaksi(){
 
 const tanggal =
@@ -579,69 +586,153 @@ return;
 
 }
 
-if(
-historyContainer.querySelector(".empty")
-){
-historyContainer.innerHTML="";
+const data = {
+
+id: Date.now(),
+
+tanggal,
+
+jenis,
+
+kategori,
+
+nominal: Number(nominal),
+
+akun: namaAkun,
+
+keterangan
+
+};
+
+transaksi.unshift(data);
+
+localStorage.setItem(
+"dikki_transaksi",
+JSON.stringify(transaksi)
+);
+
+renderTransaksi();
+
+document.getElementById("nominal").value = "";
+document.getElementById("keterangan").value = "";
+document.getElementById("subkategori").value = "";
+
+alert(
+"Transaksi berhasil disimpan"
+);
+
 }
 
-const item =
+function renderTransaksi(){
+
+historyContainer.innerHTML="";
+
+if(transaksi.length === 0){
+
+historyContainer.innerHTML = `
+<div class="empty">
+Belum ada transaksi
+</div>
+`;
+
+return;
+
+}
+
+transaksi.forEach(item=>{
+
+const card =
 document.createElement("div");
 
-item.className =
+card.className =
 "transaction";
 
-item.innerHTML = `
+card.innerHTML = `
 
 <div class="transaction-header">
 
 <strong>
-${kategori}
+${item.kategori}
 </strong>
 
 <span class="${
-jenis === "Pemasukan"
+item.jenis === "Pemasukan"
 ?
 "amount-income"
 :
 "amount-expense"
 }">
-${jenis === "Pemasukan" ? "+" : "-"}
-Rp ${Number(nominal)
-.toLocaleString("id-ID")}
+${item.jenis === "Pemasukan" ? "+" : "-"}
+Rp ${item.nominal.toLocaleString("id-ID")}
 </span>
 
 </div>
 
 <div class="transaction-detail">
 
-${jenis} • ${namaAkun}
+${item.jenis} • ${item.akun}
 
 <br>
 
-${tanggal}
+${item.tanggal}
 
 <br>
 
-${keterangan || "-"}
+${item.keterangan || "-"}
+
+<br><br>
+
+<button
+onclick="hapusTransaksi(${item.id})"
+style="
+width:auto;
+padding:8px 12px;
+font-size:12px;
+margin-top:8px;
+border-radius:12px;
+">
+
+🗑 Hapus
+
+</button>
 
 </div>
 
 `;
 
-historyContainer.prepend(item);
+historyContainer.appendChild(card);
 
-document.getElementById("nominal").value="";
-document.getElementById("keterangan").value="";
-document.getElementById("subkategori").value="";
+});
 
-alert(
-"Transaksi berhasil ditambahkan"
+}
+
+function hapusTransaksi(id){
+
+const konfirmasi =
+confirm(
+"Hapus transaksi ini?"
 );
+
+if(!konfirmasi){
+return;
+}
+
+transaksi =
+transaksi.filter(
+item => item.id !== id
+);
+
+localStorage.setItem(
+"dikki_transaksi",
+JSON.stringify(transaksi)
+);
+
+renderTransaksi();
 
 }
 
 </script>
+
 
 </body>
 </html>
