@@ -320,9 +320,10 @@ Rp 0
 </div>
 
 
-<div class="sub">
-Belum terhubung data transaksi
+<div class="sub" id="saldoInfo">
+Data keuangan aktif
 </div>
+
 
 </div>
 
@@ -558,6 +559,11 @@ ${terakhir.tanggal}
 ${terakhir.keterangan || "-"}
 
 </div>
+
+document.getElementById(
+"saldoInfo"
+).innerText =
+`${transaksi.length} transaksi tercatat`;
 
 </div>
 
