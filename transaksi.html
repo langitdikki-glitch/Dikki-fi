@@ -825,6 +825,8 @@ historyContainer.appendChild(card);
 
 function hapusTransaksi(id){
 
+async function hapusTransaksi(id){
+
 const konfirmasi =
 confirm(
 "Hapus transaksi ini?"
@@ -833,6 +835,45 @@ confirm(
 if(!konfirmasi){
 return;
 }
+
+try{
+
+const response =
+await fetch(API_URL,{
+
+method:"POST",
+
+body:JSON.stringify({
+
+action:"delete",
+
+id:id
+
+})
+
+});
+
+const result =
+await response.json();
+
+if(result.ok){
+
+loadTransaksi();
+
+}else{
+
+alert(result.message);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
 
 transaksi =
 transaksi.filter(
