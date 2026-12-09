@@ -538,17 +538,108 @@ Belum ada transaksi
 
 <script>
 
+const API_URL =
+"https://script.google.com/macros/s/AKfycbyqURsJxBBIw24Q80DxtW2gZEPSAP6HJD0vM0H8kg3796WWnJKUwsMO0X6Jsu9ookeZkA/exec";
+
 const historyContainer =
 document.getElementById("history");
 
-let transaksi =
-JSON.parse(
-localStorage.getItem("dikki_transaksi")
-) || [];
+let transaksi = [];
 
-renderTransaksi();
+loadTransaksi();
 
-function simpanTransaksi(){
+
+async function simpanTransaksi(){
+
+const tanggal =
+document.getElementById("tanggal").value;
+
+const jenis =
+document.getElementById("jenis").value;
+
+const kategori =
+document.getElementById("kategori").value;
+
+const subkategori =
+document.getElementById("subkategori").value;
+
+const nominal =
+document.getElementById("nominal").value;
+
+const akun =
+document.getElementById("metode");
+
+const namaAkun =
+akun.options[
+akun.selectedIndex
+].text;
+
+const keterangan =
+document.getElementById("keterangan").value;
+
+if(
+!tanggal ||
+!nominal
+){
+alert("Tanggal dan nominal wajib diisi");
+return;
+}
+
+const payload = {
+
+tanggal,
+jenis,
+kategori,
+subkategori,
+
+nominal:Number(nominal),
+
+akun:namaAkun,
+
+keterangan
+
+};
+
+try{
+
+const response =
+await fetch(API_URL,{
+
+method:"POST",
+
+body:JSON.stringify(payload)
+
+});
+
+const result =
+await response.json();
+
+if(result.ok){
+
+alert("Transaksi berhasil disimpan");
+
+document.getElementById("nominal").value = "";
+document.getElementById("keterangan").value = "";
+document.getElementById("subkategori").value = "";
+
+loadTransaksi();
+
+}else{
+
+alert(result.message);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+alert("Gagal menyimpan transaksi");
+
+}
+
+}
+
 
 const tanggal =
 document.getElementById("tanggal").value;
