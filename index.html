@@ -464,6 +464,11 @@ const API_URL =
 
 loadDashboard();
 
+setInterval(()=>{
+loadDashboard();
+},15000);
+
+
 async function loadDashboard(){
 
 try{
@@ -476,7 +481,6 @@ const result =
 await response.json();
 
 console.log(result);
-alert(JSON.stringify(result));
 
 
 const summary = result.data;
