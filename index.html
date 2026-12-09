@@ -464,10 +464,7 @@ const API_URL =
 
 loadDashboard();
 
-setInterval(()=>{
-loadDashboard();
-},15000);
-
+setInterval(loadDashboard,15000);
 
 async function loadDashboard(){
 
@@ -476,12 +473,14 @@ try{
 const response =
 await fetch(API_URL + "?action=summary");
 
-
 const result =
 await response.json();
 
 console.log(result);
 
+if(!result.ok){
+throw new Error("Summary gagal dibaca");
+}
 
 const summary = result.data;
 
@@ -491,90 +490,53 @@ summary.totalPemasukan || 0;
 const pengeluaran =
 summary.totalPengeluaran || 0;
 
+const tabungan =
+summary.totalTabungan || 0;
+
 const saldo =
 summary.totalSaldo || 0;
 
 const jumlahTransaksi =
 summary.jumlahTransaksi || 0;
 
+document.getElementById("totalSaldo").innerText =
+"Rp " + saldo.toLocaleString("id-ID");
 
-const saldo =
-pemasukan - pengeluaran - tabungan;
+document.getElementById("totalPemasukan").innerText =
+"Rp " + pemasukan.toLocaleString("id-ID");
 
-document.getElementById(
-"totalSaldo"
-).innerText =
-"Rp " +
-saldo.toLocaleString("id-ID");
+document.getElementById("totalPengeluaran").innerText =
+"Rp " + pengeluaran.toLocaleString("id-ID");
 
-document.getElementById(
-"totalPemasukan"
-).innerText =
-"Rp " +
-pemasukan.toLocaleString("id-ID");
-
-document.getElementById(
-"totalPengeluaran"
-).innerText =
-"Rp " +
-pengeluaran.toLocaleString("id-ID");
-
-document.getElementById(
-"jumlahTransaksi"
-).innerText =
+document.getElementById("jumlahTransaksi").innerText =
 jumlahTransaksi;
 
-
-if(summary.transaksiTerbaru &&
-summary.transaksiTerbaru.length > 0){
+if(
+summary.transaksiTerbaru &&
+summary.transaksiTerbaru.length > 0
+){
 
 const terakhir =
 summary.transaksiTerbaru[0];
 
-document.getElementById(
-"aktivitasTerbaru"
-).innerHTML = `
+document.getElementById("aktivitasTerbaru").innerHTML =
+`
 <strong>${terakhir.kategori}</strong>
 <br>
 ${terakhir.tanggal}
 <br>
-Rp ${Number(
-terakhir.nominal
-).toLocaleString("id-ID")}
+Rp ${Number(terakhir.nominal).toLocaleString("id-ID")}
 `;
 }
 
-
-const terakhir = transaksi[0];
-
-document.getElementById(
-"aktivitasTerbaru"
-).innerHTML = `
-
-<strong>${terakhir.kategori}</strong>
-<br>
-${terakhir.tanggal}
-<br>
-Rp ${Number(
-terakhir.nominal
-).toLocaleString("id-ID")}
-
-`;
-
-}
-
-document.getElementById(
-"saldoInfo"
-).innerText =
+document.getElementById("saldoInfo").innerText =
 `${jumlahTransaksi} transaksi tercatat`;
 
 }catch(error){
 
 console.error(error);
 
-document.getElementById(
-"saldoInfo"
-).innerText =
+document.getElementById("saldoInfo").innerText =
 "Gagal memuat data";
 
 }
@@ -582,6 +544,7 @@ document.getElementById(
 }
 
 </script>
+
 
 
 </body>
