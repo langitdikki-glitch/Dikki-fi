@@ -548,9 +548,6 @@ let transaksi = [];
 
 loadTransaksi();
 
-
-async function simpanTransaksi(){
-
 async function loadTransaksi(){
 
 try{
@@ -562,9 +559,7 @@ const result =
 await response.json();
 
 transaksi =
-result.data || [];
-
-transaksi.reverse();
+(result.data || []).reverse();
 
 renderTransaksi();
 
@@ -576,6 +571,7 @@ console.error(error);
 
 }
 
+async function simpanTransaksi(){
 
 const tanggal =
 document.getElementById("tanggal").value;
@@ -603,28 +599,13 @@ akun.selectedIndex
 const keterangan =
 document.getElementById("keterangan").value;
 
-if(
-!tanggal ||
-!nominal
-){
+if(!tanggal || !nominal){
+
 alert("Tanggal dan nominal wajib diisi");
+
 return;
+
 }
-
-const payload = {
-
-tanggal,
-jenis,
-kategori,
-subkategori,
-
-nominal:Number(nominal),
-
-akun:namaAkun,
-
-keterangan
-
-};
 
 try{
 
@@ -633,7 +614,17 @@ await fetch(API_URL,{
 
 method:"POST",
 
-body:JSON.stringify(payload)
+body:JSON.stringify({
+
+tanggal,
+jenis,
+kategori,
+subkategori,
+nominal:Number(nominal),
+akun:namaAkun,
+keterangan
+
+})
 
 });
 
@@ -666,78 +657,9 @@ alert("Gagal menyimpan transaksi");
 
 }
 
-
-const tanggal =
-document.getElementById("tanggal").value;
-
-const jenis =
-document.getElementById("jenis").value;
-
-const kategori =
-document.getElementById("kategori").value;
-
-const nominal =
-document.getElementById("nominal").value;
-
-const akun =
-document.getElementById("metode");
-
-const namaAkun =
-akun.options[
-akun.selectedIndex
-].text;
-
-const keterangan =
-document.getElementById("keterangan").value;
-
-if(
-tanggal === "" ||
-nominal === ""
-){
-
-alert(
-"Tanggal dan nominal wajib diisi"
-);
-
-return;
-
-}
-
-const data = {
-
-id: Date.now(),
-
-tanggal,
-
-jenis,
-
-kategori,
-
-nominal: Number(nominal),
-
-akun: namaAkun,
-
-keterangan
-
-};
-
-transaksi.unshift(data);
-
-renderTransaksi();
-
-document.getElementById("nominal").value = "";
-document.getElementById("keterangan").value = "";
-document.getElementById("subkategori").value = "";
-
-alert(
-"Transaksi berhasil disimpan"
-);
-
-}
-
 function renderTransaksi(){
 
-historyContainer.innerHTML="";
+historyContainer.innerHTML = "";
 
 if(transaksi.length === 0){
 
@@ -775,7 +697,7 @@ item.jenis === "Pemasukan"
 "amount-expense"
 }">
 ${item.jenis === "Pemasukan" ? "+" : "-"}
-Rp ${item.nominal.toLocaleString("id-ID")}
+Rp ${Number(item.nominal).toLocaleString("id-ID")}
 </span>
 
 </div>
@@ -795,7 +717,7 @@ ${item.keterangan || "-"}
 <br><br>
 
 <button
-onclick="hapusTransaksi(${item.id})"
+onclick="hapusTransaksi('${item.id}')"
 style="
 width:auto;
 padding:8px 12px;
@@ -818,14 +740,10 @@ historyContainer.appendChild(card);
 
 }
 
-function hapusTransaksi(id){
-
 async function hapusTransaksi(id){
 
 const konfirmasi =
-confirm(
-"Hapus transaksi ini?"
-);
+confirm("Hapus transaksi ini?");
 
 if(!konfirmasi){
 return;
@@ -841,7 +759,6 @@ method:"POST",
 body:JSON.stringify({
 
 action:"delete",
-
 id:id
 
 })
@@ -869,9 +786,8 @@ console.error(error);
 
 }
 
-}
-
 </script>
+
 
 
 </body>
