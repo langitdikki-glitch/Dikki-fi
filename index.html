@@ -469,7 +469,8 @@ async function loadDashboard(){
 try{
 
 const response =
-await fetch(API_URL);
+await fetch(API_URL + "?action=summary");
+
 
 const result =
 await response.json();
@@ -478,28 +479,20 @@ console.log(result);
 alert(JSON.stringify(result));
 
 
-const transaksi =
-result.data || [];
+const summary = result.data;
 
-let pemasukan = 0;
-let pengeluaran = 0;
-let tabungan = 0;
+const pemasukan =
+summary.totalPemasukan || 0;
 
-transaksi.forEach(item=>{
+const pengeluaran =
+summary.totalPengeluaran || 0;
 
-if(item.jenis==="Pemasukan"){
-pemasukan += Number(item.nominal);
-}
+const saldo =
+summary.totalSaldo || 0;
 
-if(item.jenis==="Pengeluaran"){
-pengeluaran += Number(item.nominal);
-}
+const jumlahTransaksi =
+summary.jumlahTransaksi || 0;
 
-if(item.jenis==="Tabungan"){
-tabungan += Number(item.nominal);
-}
-
-});
 
 const saldo =
 pemasukan - pengeluaran - tabungan;
@@ -525,9 +518,28 @@ pengeluaran.toLocaleString("id-ID");
 document.getElementById(
 "jumlahTransaksi"
 ).innerText =
-transaksi.length;
+jumlahTransaksi;
 
-if(transaksi.length>0){
+
+if(summary.transaksiTerbaru &&
+summary.transaksiTerbaru.length > 0){
+
+const terakhir =
+summary.transaksiTerbaru[0];
+
+document.getElementById(
+"aktivitasTerbaru"
+).innerHTML = `
+<strong>${terakhir.kategori}</strong>
+<br>
+${terakhir.tanggal}
+<br>
+Rp ${Number(
+terakhir.nominal
+).toLocaleString("id-ID")}
+`;
+}
+
 
 const terakhir = transaksi[0];
 
@@ -550,7 +562,7 @@ terakhir.nominal
 document.getElementById(
 "saldoInfo"
 ).innerText =
-`${transaksi.length} transaksi tercatat`;
+`${jumlahTransaksi} transaksi tercatat`;
 
 }catch(error){
 
