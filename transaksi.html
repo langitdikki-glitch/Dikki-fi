@@ -551,6 +551,32 @@ loadTransaksi();
 
 async function simpanTransaksi(){
 
+async function loadTransaksi(){
+
+try{
+
+const response =
+await fetch(API_URL);
+
+const result =
+await response.json();
+
+transaksi =
+result.data || [];
+
+transaksi.reverse();
+
+renderTransaksi();
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
 const tanggal =
 document.getElementById("tanggal").value;
 
