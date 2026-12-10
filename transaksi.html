@@ -398,9 +398,9 @@ Catat seluruh aktivitas keuanganmu
 <label>Subkategori</label>
 
 <input
-type="text"
-id="subkategori"
-placeholder="Contoh: UKT Semester">
+ type="text"
+ id="subkategori"
+ placeholder="Contoh: UKT Semester">
 
 <label>Akun Keuangan</label>
 
@@ -495,16 +495,16 @@ Tabungan / Deposito
 <label>Nominal</label>
 
 <input
-type="number"
-id="nominal"
-placeholder="Masukkan nominal">
+ type="number"
+ id="nominal"
+ placeholder="Masukkan nominal">
 
 <label>Keterangan</label>
 
 <input
-type="text"
-id="keterangan"
-placeholder="Catatan transaksi">
+ type="text"
+ id="keterangan"
+ placeholder="Catatan transaksi">
 
 <button onclick="simpanTransaksi()">
 
@@ -539,7 +539,7 @@ Belum ada transaksi
 <script>
 
 const API_URL =
-https://script.google.com/macros/s/AKfycbyqURsJxBBIw24Q80DxtW2gZEPSAP6HJD0vM0H8kg3796WWnJKUwsMO0X6Jsu9ookeZkA/exec
+"https://script.google.com/macros/s/AKfycbyqURsJxBBIw24Q80DxtW2gZEPSAP6HJD0vM0H8kg3796WWnJKUwsMO0X6Jsu9ookeZkA/exec";
 
 
 const historyContainer =
@@ -718,14 +718,14 @@ ${item.keterangan || "-"}
 <br><br>
 
 <button
-onclick="hapusTransaksi('${item.id}')"
-style="
-width:auto;
-padding:8px 12px;
-font-size:12px;
-margin-top:8px;
-border-radius:12px;
-">
+ onclick="hapusTransaksi('${item.id}')"
+ style="
+ width:auto;
+ padding:8px 12px;
+ font-size:12px;
+ margin-top:8px;
+ border-radius:12px;
+ ">
 
 🗑 Hapus
 
